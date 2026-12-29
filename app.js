@@ -507,9 +507,9 @@ ui.container.addEventListener('touchstart', (e) => {
         if (Math.abs(swipeDistance) > threshold) {
             // スワイプ：直感的な方向（左スワイプで次へ）に合わせる場合はここを調整
             if (swipeDistance < -threshold) {
-                handleNavigation('next'); 
+                handleNavigation('prev'); 
             } else {
-                handleNavigation('prev');
+                handleNavigation('next');
             }
             return;
         }
@@ -519,9 +519,9 @@ ui.container.addEventListener('touchstart', (e) => {
         const edgeSize = screenWidth * 0.15;
 
         if (touchX < edgeSize) {
-            handleNavigation('next');
-        } else if (touchX > screenWidth - edgeSize) {
             handleNavigation('prev');
+        } else if (touchX > screenWidth - edgeSize) {
+            handleNavigation('next');
         } else {
             toggleHUD();
         }
